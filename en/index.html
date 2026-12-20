@@ -52,11 +52,21 @@
             <a class="boton principal" href="mailto:belentejido7@gmail.com">Email me</a>
             <a class="boton secundario" href="../assets/cv/CV-Belen-Tejido-Palacios.pdf" download>Download CV (PDF, Spanish)</a>
           </div>
+          <div class="celda consola" id="consola" hidden>
+            <div class="barra"><i></i><i></i><i></i>Ask me something</div>
+            <div class="consola-cuerpo" id="consola-cuerpo" aria-live="polite"></div>
+            <form class="consola-entrada" id="consola-form">
+              <label class="p" for="consola-input">In [ ]:</label>
+              <input id="consola-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder='Try: belen["ballet"]' aria-label="Type a command for Belén">
+            </form>
+            <div class="sugerencias" id="sugerencias"></div>
+          </div>
         </div>
       </div>
-      <figure class="retrato">
-        <img src="../assets/img/foto.jpg" alt="Portrait of Belén Tejido Palacios" width="200" height="200">
-        <figcaption>Madrid, 2026</figcaption>
+      <figure class="grafo">
+        <canvas id="grafo-canvas" aria-hidden="true"></canvas>
+        <img class="grafo-respaldo" src="../assets/img/foto.jpg" alt="Portrait of Belén Tejido Palacios" width="200" height="200">
+        <figcaption><span id="grafo-pie">My graph. Drag a node, or hover over it to see how it relates to me.</span><code id="grafo-tripletas"></code></figcaption>
       </figure>
     </div>
   </section>
@@ -132,7 +142,7 @@
     </div>
   </section>
 
-  <section class="seccion proyectos" id="proyectos" aria-labelledby="t-proy">
+  <section class="seccion oscura proyectos" id="proyectos" aria-labelledby="t-proy">
     <div class="envoltorio">
       <p class="entrada"><span class="prompt">In [4]:</span> <span class="instr">belen["projects"]</span></p>
       <h2 id="t-proy">Projects</h2>
