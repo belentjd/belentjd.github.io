@@ -244,7 +244,7 @@
     + 'github    <a href="https://github.com/belentjd" rel="noopener">belentjd</a>';
 
   const comandos = EN ? {
-    'help(belen)': () => '\nTry:\n  belen.head()\n  belen["about_me"]\n  belen["skills"]\n  belen.projects\n  belen["ballet"]   belen["scouts"]   belen["travel"]\n  belen.contact()\n  belen.cv()',
+    'help(belen)': () => '\nTry:\n  belen.head()\n  belen["about_me"]\n  belen["skills"]\n  belen.projects\n  belen["ballet"]   belen["scouts"]   belen["iaeste"]   belen["travel"]\n  belen.contact()\n  belen.cv()',
     'belen.head()': () => tabla([['name', 'Belén Tejido Palacios'], ['studies', 'Data Engineering, ETSIT-UPM'], ['researches', 'NARRATIA, at the GSI'], ['builds', 'RADIANT (Saturno Labs)'], ['from', 'Gijón, living in Madrid'], ['looking_for', 'a job and collaborations']]),
     'belen["about_me"]': () => '"I work with data about people so that it ends up serving those people."' + ir('sobre-mi'),
     'belen["skills"]': () => "['Python', 'SQL', 'SPARQL', 'RDF', 'pandas', 'scikit-learn', 'Docker', 'Git', 'AWS']" + ir('trayectoria'),
@@ -252,10 +252,11 @@
     'belen["ballet"]': () => 'True  # these days I do ballet',
     'belen["scouts"]': () => 'True  # I was a scout',
     'belen["travel"]': () => 'True  # this summer I’d like an internship abroad',
+    'belen["iaeste"]': () => '"Active member: I find paid internships for international students."',
     'belen.contact()': () => '\n' + contacto,
     'belen.cv()': () => `<a href="${raiz}assets/cv/CV-Belen-Tejido-Palacios.pdf" download>CV-Belen-Tejido-Palacios.pdf</a> (Spanish)`,
   } : {
-    'help(belen)': () => '\nPrueba con:\n  belen.head()\n  belen["sobre_mi"]\n  belen["habilidades"]\n  belen.proyectos\n  belen["ballet"]   belen["scouts"]   belen["viajar"]\n  belen.contacto()\n  belen.cv()',
+    'help(belen)': () => '\nPrueba con:\n  belen.head()\n  belen["sobre_mi"]\n  belen["habilidades"]\n  belen.proyectos\n  belen["ballet"]   belen["scouts"]   belen["iaeste"]   belen["viajar"]\n  belen.contacto()\n  belen.cv()',
     'belen.head()': () => tabla([['nombre', 'Belén Tejido Palacios'], ['estudia', 'Ingeniería y Sistemas de Datos, ETSIT-UPM'], ['investiga', 'NARRATIA, en el GSI'], ['desarrolla', 'RADIANT (Saturno Labs)'], ['origen', 'Gijón, vive en Madrid'], ['busca', 'empleo y colaboraciones']]),
     'belen["sobre_mi"]': () => '"Trabajo con datos sobre personas para que acaben sirviendo a esas personas."' + ir('sobre-mi'),
     'belen["habilidades"]': () => "['Python', 'SQL', 'SPARQL', 'RDF', 'pandas', 'scikit-learn', 'Docker', 'Git', 'AWS']" + ir('trayectoria'),
@@ -263,6 +264,7 @@
     'belen["ballet"]': () => 'True  # ahora hago ballet',
     'belen["scouts"]': () => 'True  # fui scout',
     'belen["viajar"]': () => 'True  # este verano me gustaría hacer prácticas fuera',
+    'belen["iaeste"]': () => '"Miembro activo: consigo prácticas remuneradas para estudiantes internacionales."',
     'belen.contacto()': () => '\n' + contacto,
     'belen.cv()': () => `<a href="${raiz}assets/cv/CV-Belen-Tejido-Palacios.pdf" download>CV-Belen-Tejido-Palacios.pdf</a>`,
   };
@@ -333,6 +335,51 @@
   }
 
   /* =========================================================
+     3a. Fotos de «Fuera del trabajo»
+     ========================================================= */
+  document.querySelectorAll('.extras').forEach((extras) => {
+    const visor = extras.querySelector('.visor');
+    const fotos = [...visor.querySelectorAll('img[data-para]')];
+    if (!fotos.length) return;
+    extras.classList.add('con-fotos');
+    const pieFoto = document.createElement('span');
+    pieFoto.className = 'pie-foto';
+    pieFoto.setAttribute('aria-hidden', 'true');
+    visor.appendChild(pieFoto);
+    const giros = [-5, 4, -2, 6, -4, 3];
+    fotos.forEach((f, i) => {
+      f.style.setProperty('--rot', giros[i % giros.length] + 'deg');
+      f.style.setProperty('--dx', (i % 2 ? 0.6 : -0.6) + 'rem');
+    });
+    const filas = [...extras.querySelectorAll('tr[data-foto]')].filter((tr) => fotos.some((f) => f.dataset.para === tr.dataset.foto));
+    let actual = null;
+    const activa = (clave) => {
+      actual = clave;
+      fotos.forEach((f) => f.classList.toggle('activa', f.dataset.para === clave));
+      filas.forEach((tr) => tr.classList.toggle('activa', tr.dataset.foto === clave));
+      pieFoto.textContent = `belen["${clave}"]`;
+    };
+    let tocado = false;
+    filas.forEach((tr) => {
+      tr.classList.add('tiene-foto');
+      tr.tabIndex = 0;
+      const elige = () => { tocado = true; activa(tr.dataset.foto); };
+      tr.addEventListener('mouseenter', elige);
+      tr.addEventListener('focus', elige);
+      tr.addEventListener('click', elige);
+    });
+    activa(filas[0].dataset.foto);
+    // si nadie toca nada, las fotos rotan solas
+    if (!reducido && filas.length > 1) {
+      setInterval(() => {
+        if (tocado || document.hidden) return;
+        const i = filas.findIndex((tr) => tr.dataset.foto === actual);
+        activa(filas[(i + 1) % filas.length].dataset.foto);
+      }, 3500);
+    }
+  });
+
+  /* =========================================================
      3b. Vídeo CV: crece al deslizar y tiene portada propia
      ========================================================= */
   const secVideo = document.getElementById('video');
@@ -400,17 +447,18 @@
     ['ballet', 'ballet', 'personal', 'fuera'],
     ['scouts', 'scouts', 'personal', 'fuera'],
     ['viajar', T('viajar', 'travel'), 'personal', 'fuera'],
+    ['iaeste', 'IAESTE', 'personal', 'fuera'],
   ];
   const P = {
     investigaEn: ['investigaEn', 'researchesIn'], desarrolla: ['desarrolla', 'builds'], contribuyeA: ['contribuyeA', 'contributesTo'],
     estudiaEn: ['estudiaEn', 'studiesAt'], crecioEn: ['crecioEn', 'grewUpIn'], viveEn: ['viveEn', 'livesIn'],
     aprende: ['aprende', 'learns'], usa: ['usa', 'uses'], registraEn: ['registraEn', 'logsTo'], ensena: ['ensena', 'teaches'],
-    practica: ['practica', 'practises'], fue: ['fue', 'was'], leGusta: ['leGusta', 'loves'], despliegaEn: ['despliegaEn', 'deploysTo'],
+    practica: ['practica', 'practises'], colaboraEn: ['colaboraEn', 'volunteersAt'], fue: ['fue', 'was'], leGusta: ['leGusta', 'loves'], despliegaEn: ['despliegaEn', 'deploysTo'],
   };
   const A = [
     ['belen', 'investigaEn', 'narratia'], ['belen', 'desarrolla', 'radiant'], ['belen', 'contribuyeA', 'segb'],
     ['belen', 'estudiaEn', 'etsit'], ['belen', 'crecioEn', 'gijon'], ['belen', 'viveEn', 'madrid'],
-    ['belen', 'aprende', 'aws'], ['belen', 'practica', 'ballet'], ['belen', 'fue', 'scouts'], ['belen', 'leGusta', 'viajar'],
+    ['belen', 'aprende', 'aws'], ['belen', 'practica', 'ballet'], ['belen', 'fue', 'scouts'], ['belen', 'leGusta', 'viajar'], ['belen', 'colaboraEn', 'iaeste'],
     ['narratia', 'usa', 'rdf'], ['narratia', 'usa', 'sparql'], ['narratia', 'usa', 'agentes'], ['narratia', 'registraEn', 'segb'],
     ['narratia', 'usa', 'python'], ['segb', 'usa', 'rdf'], ['radiant', 'usa', 'python'], ['radiant', 'usa', 'sklearn'],
     ['radiant', 'despliegaEn', 'aws'], ['etsit', 'ensena', 'pandas'], ['etsit', 'ensena', 'docker'], ['etsit', 'ensena', 'python'],

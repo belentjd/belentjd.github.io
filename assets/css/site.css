@@ -479,3 +479,33 @@ html:not(.js) .grafo canvas { display: none; }
   .video-fijo { gap: 1.1rem; }
   .vp-texto { display: none; }
 }
+
+/* =========================================================
+   Fotos de «Fuera del trabajo» (visor tipo polaroid)
+   ========================================================= */
+.visor { display: none; }
+.extras.con-fotos { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.extras.con-fotos .visor { display: block; position: relative; width: min(100%, 24rem); aspect-ratio: 4 / 5; justify-self: center; }
+.visor img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  border: 0.7rem solid #fff; border-bottom-width: 2.6rem; border-radius: 4px;
+  box-shadow: 0 18px 40px -18px rgba(15, 42, 68, 0.5);
+  transform: rotate(var(--rot, 0deg)) translate(var(--dx, 0), var(--dy, 0)) scale(0.94);
+  opacity: 0.55; filter: saturate(0.6);
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.4s, filter 0.4s;
+}
+.visor img.activa { z-index: 5; opacity: 1; filter: none; transform: rotate(calc(var(--rot, 0deg) * 0.3)) scale(1); }
+.visor .pie-foto {
+  position: absolute; left: 0; right: 0; bottom: 0.75rem; z-index: 6; text-align: center;
+  font: 400 0.85rem var(--code); color: var(--marino); pointer-events: none;
+}
+.serie tr[data-foto] { cursor: default; }
+.extras.con-fotos .serie tr.tiene-foto { cursor: pointer; }
+.extras.con-fotos .serie tr.tiene-foto th::after { content: " ●"; color: var(--linea); font-size: 0.6em; vertical-align: middle; }
+.extras.con-fotos .serie tr.activa th { color: var(--coral); }
+.extras.con-fotos .serie tr.activa th::after { color: var(--coral); }
+.extras.con-fotos .serie tr.activa td { color: var(--marino); }
+@media (max-width: 56rem) {
+  .extras.con-fotos { grid-template-columns: 1fr; }
+  .extras.con-fotos .visor { width: min(100%, 18rem); }
+}

@@ -78,7 +78,7 @@
       <div class="dos-columnas">
         <p class="destacado">Crecí en Gijón y vine a Madrid a estudiar datos. Me gusta que un sistema no solo funcione, sino que ayude a alguien concreto: una familia que sigue la piel de su hijo o un visitante que recibe una historia hecha para él.</p>
         <div>
-          <p>Estoy en 3.º del Grado en Ingeniería y Sistemas de Datos. Desde octubre de 2026 tengo una beca en el Grupo de Sistemas Inteligentes (GSI) de la UPM, donde me encargo del perfilado de usuarios en el proyecto europeo NARRATIA. Ese trabajo es también mi TFG.</p>
+          <p>Estoy en 3.º del Grado en Ingeniería y Sistemas de Datos. Desde noviembre de 2026 tengo una beca en el Grupo de Sistemas Inteligentes (GSI) de la UPM, donde me encargo del perfilado de usuarios en el proyecto europeo NARRATIA. Ese trabajo es también mi TFG.</p>
           <p>A la vez, en el programa Mujeres e IA de Saturno Labs, desarrollo RADIANT, una herramienta de apoyo para la dermatitis atópica. Allí aprendo a desplegar lo que construyo en AWS.</p>
           <p>Además, he dado clases de Matemáticas e Inglés. De ahí me viene la costumbre de explicar las cosas con calma y comprobar que se han entendido.</p>
         </div>
@@ -128,12 +128,12 @@
         </li>
         <li data-id="gsi" data-carril="Investigación" data-inicio="2026-11" data-tec="Python,RDF,SPARQL,Agentes de IA,Docker,Git" data-org="GSI · DIT, ETSIT-UPM · Proyecto europeo NARRATIA (Horizon Europe)">
           <strong>Becaria de investigación</strong>
-          <span class="fechas">octubre de 2026 – actualidad</span>
+          <span class="fechas">noviembre de 2026 – actualidad</span>
           <span class="desc">NARRATIA divulga el patrimonio cultural con IA generativa y realidad mixta. Trabajo con agentes, RDF y SPARQL, y me encargo del perfilado de usuarios.</span>
         </li>
         <li data-id="radiant" data-carril="Proyectos" data-inicio="2026-07" data-tec="Python,scikit-learn,AWS,Git" data-org="Saturno Labs · Programa Mujeres e IA · Reto para Sanofi">
           <strong>RADIANT</strong>
-          <span class="fechas">noviembre de 2026 – actualidad</span>
+          <span class="fechas">julio de 2026 – actualidad</span>
           <span class="desc">Prototipo para familias de niños con dermatitis atópica y sus dermatólogos. Diseño las reglas de evaluación y un modelo de ML entrenado con datos sintéticos, preparado para AWS Lambda.</span>
         </li>
       </ol>
@@ -149,7 +149,7 @@
       <div class="dos-columnas">
         <article class="proyecto">
           <h3><img src="assets/img/logo_gsi.png" alt="" width="64" height="64">NARRATIA</h3>
-          <p class="marco">Proyecto europeo Horizon Europe · GSI, ETSIT-UPM · desde octubre de 2026</p>
+          <p class="marco">Proyecto europeo Horizon Europe · GSI, ETSIT-UPM · desde noviembre de 2026</p>
           <dl>
             <dt>El problema</dt>
             <dd>Contar el patrimonio cultural de forma que cada visitante reciba una historia adaptada a él, con IA generativa y realidad mixta.</dd>
@@ -161,7 +161,7 @@
         </article>
         <article class="proyecto">
           <h3><img src="assets/img/saturno_logoNaranja.svg" alt="" width="64" height="64">RADIANT</h3>
-          <p class="marco">Saturno Labs, programa Mujeres e IA · reto para Sanofi · desde noviembre de 2026</p>
+          <p class="marco">Saturno Labs, programa Mujeres e IA · reto para Sanofi · desde julio de 2026</p>
           <dl>
             <dt>El problema</dt>
             <dd>Ayudar a las familias de niños con dermatitis atópica, y a sus dermatólogos, a detectar a tiempo cuándo un caso se está agravando.</dd>
@@ -217,15 +217,22 @@
     <div class="envoltorio">
       <p class="entrada"><span class="prompt">In [7]:</span> <span class="instr">belen["fuera_del_trabajo"]</span></p>
       <h2 id="t-fuera">Fuera del trabajo</h2>
-      <table class="serie">
-        <caption>Name: fuera_del_trabajo, dtype: object</caption>
-        <tbody>
-          <tr><th scope="row">scouts</th><td>Fui scout. Ahí aprendí a organizarme en grupo y a hacerme cargo de otros.</td></tr>
-          <tr><th scope="row">ballet</th><td>Ahora hago ballet: disciplina y paciencia, ensayo a ensayo.</td></tr>
-          <tr><th scope="row">voluntariado</th><td>Voluntaria en el Albergue Covadonga de Gijón y en las Jornadas de Bienvenida de la ETSIT-UPM.</td></tr>
-          <tr><th scope="row">viajar</th><td>Me encanta viajar. Este verano me gustaría hacer prácticas fuera de España.</td></tr>
-        </tbody>
-      </table>
+      <div class="extras">
+        <table class="serie">
+          <caption>Name: fuera_del_trabajo, dtype: object</caption>
+          <tbody>
+            <tr data-foto="scouts"><th scope="row">scouts</th><td>Fui scout. Ahí aprendí a organizarme en grupo y a hacerme cargo de otros.</td></tr>
+            <tr data-foto="ballet"><th scope="row">ballet</th><td>Ahora hago ballet: disciplina y paciencia, ensayo a ensayo.</td></tr>
+            <tr data-foto="iaeste"><th scope="row">iaeste</th><td>Soy miembro activo de IAESTE: contacto con empresas para conseguir prácticas remuneradas a estudiantes internacionales.</td></tr>
+            <tr data-foto="voluntariado"><th scope="row">voluntariado</th><td>Voluntaria en el Albergue Covadonga de Gijón y en las Jornadas de Bienvenida de la ETSIT-UPM.</td></tr>
+            <tr data-foto="viajar"><th scope="row">viajar</th><td>Me encanta viajar. Este verano me gustaría hacer prácticas fuera de España.</td></tr>
+          </tbody>
+        </table>
+        <!-- Para añadir una foto: guárdala en assets/img/fotos/ y añade aquí una línea como
+             <img src="assets/img/fotos/ballet.jpg" data-para="ballet" alt="Descripción de la foto">
+             data-para debe coincidir con el data-foto de su fila. -->
+        <div class="visor" aria-live="polite"></div>
+      </div>
     </div>
   </section>
 
