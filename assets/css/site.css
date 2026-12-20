@@ -513,3 +513,19 @@ html:not(.js) .grafo canvas { display: none; }
   /* en el móvil la foto va encima, para verla cambiar al tocar cada fila */
   .extras.con-fotos .visor { order: -1; margin-bottom: 0.5rem; }
 }
+
+/* =========================================================
+   Cabecera en azul oscuro (más contraste)
+   ========================================================= */
+.cabecera {
+  background: rgba(15, 42, 68, 0.94);
+  border-bottom-color: rgba(111, 177, 220, 0.25);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.cabecera .marca { color: #fff; }
+.cabecera .menu a { color: #dce7f2; }
+.cabecera .menu a:hover { color: #fff; text-decoration-color: var(--cielo); }
+.cabecera .idioma { border-color: rgba(220, 231, 242, 0.35); }
+.cabecera .idioma span { background: var(--cielo); color: var(--marino); font-weight: 600; }
+.cabecera .idioma a { color: #dce7f2; }
+.cabecera :focus-visible { outline-color: var(--cielo); }
