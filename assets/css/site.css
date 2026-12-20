@@ -509,3 +509,7 @@ html:not(.js) .grafo canvas { display: none; }
   .extras.con-fotos { grid-template-columns: 1fr; }
   .extras.con-fotos .visor { width: min(100%, 18rem); }
 }
+@media (max-width: 56rem) {
+  /* en el móvil la foto va encima, para verla cambiar al tocar cada fila */
+  .extras.con-fotos .visor { order: -1; margin-bottom: 0.5rem; }
+}
