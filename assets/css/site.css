@@ -395,3 +395,87 @@ html:not(.js) .grafo canvas { display: none; }
   .portada .rejilla { grid-template-columns: 1fr; }
   .grafo canvas { height: 24rem; }
 }
+
+/* =========================================================
+   Vídeo CV: aparece al deslizar, centrado, con portada
+   ========================================================= */
+.seccion.video { padding: 0; border-top: 0; position: relative; background: #071a2c; color: #e7eef5; }
+.seccion.video::before {
+  /* capa clara que se desvanece al entrar en la sección */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-color: var(--papel);
+  background-image: radial-gradient(circle, #d3dfea 1px, transparent 1.3px);
+  background-size: 22px 22px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+/* con JS: claro hasta que el vídeo empieza a asomar, y entonces cambia de golpe */
+.anima .seccion.video::before { opacity: 1; }
+.anima .seccion.video.noche::before { opacity: 0; }
+.video-pista { position: relative; }
+.video-fijo {
+  min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: 1.6rem; padding-block: 5.5rem 2.5rem;
+}
+.video-cabeza { text-align: center; position: relative; }
+.video-cabeza .entrada { justify-content: center; }
+.video-cabeza h2 { margin-bottom: 0.4rem; font-size: var(--t-xl); }
+.video-cabeza p { margin-inline: auto; }
+.seccion.video .entrada .prompt { color: var(--cielo); }
+.seccion.video .entrada .instr, .seccion.video h2 { color: #fff; }
+.seccion.video .video-cabeza p { color: #9fb6cc; }
+
+.video-marco {
+  position: relative; width: min(100% - 2.5rem, 64rem, (100vh - 15rem) * 16 / 9);
+  aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(111, 177, 220, 0.25);
+}
+.video-marco video { width: 100%; height: 100%; max-width: none; border-radius: 0; object-fit: cover; background: #000; }
+
+/* Portada */
+.video-portada {
+  position: absolute; inset: 0; width: 100%; border: 0; cursor: pointer; text-align: left;
+  display: flex; flex-direction: column; justify-content: center; gap: 0.9rem;
+  padding: clamp(1.4rem, 6%, 4rem);
+  font: inherit; color: #e7eef5;
+  background:
+    radial-gradient(60% 80% at 85% 20%, rgba(111, 177, 220, 0.28), transparent 70%),
+    radial-gradient(50% 60% at 10% 100%, rgba(229, 86, 106, 0.16), transparent 70%),
+    radial-gradient(circle, rgba(201, 214, 226, 0.13) 1px, transparent 1.3px) 0 0 / 22px 22px,
+    var(--marino);
+  transition: opacity 0.45s ease, visibility 0.45s;
+}
+.video-portada.fuera { opacity: 0; visibility: hidden; }
+.vp-celda { font-family: var(--code); font-size: clamp(0.75rem, 0.6rem + 0.5vw, 0.95rem); color: #b9cee2; }
+.vp-p { color: var(--cielo); }
+.vp-titulo { font-size: clamp(1.6rem, 0.8rem + 3.4vw, 3.4rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.02em; color: #fff; }
+.vp-texto { max-width: 34rem; font-size: clamp(0.85rem, 0.7rem + 0.5vw, 1.1rem); color: #c3d4e4; }
+.vp-play { display: inline-flex; align-items: center; gap: 0.9rem; margin-top: 0.6rem; font-weight: 500; font-size: clamp(0.9rem, 0.75rem + 0.5vw, 1.1rem); color: #fff; }
+.vp-dur { font-family: var(--code); font-size: 0.85em; color: #9fb6cc; }
+.vp-circulo {
+  position: relative; width: clamp(2.8rem, 2rem + 3vw, 4.4rem); aspect-ratio: 1; border-radius: 50%;
+  background: var(--cielo); box-shadow: 0 0 0 0 rgba(111, 177, 220, 0.55);
+  transition: transform 0.25s ease, background-color 0.25s;
+}
+.vp-circulo::after {
+  content: ""; position: absolute; left: 54%; top: 50%; transform: translate(-50%, -50%);
+  border-style: solid; border-width: 0.6em 0 0.6em 1em; border-color: transparent transparent transparent var(--marino);
+}
+.anima .vp-circulo { animation: latido 2.4s ease-out infinite; }
+@keyframes latido { 0% { box-shadow: 0 0 0 0 rgba(111, 177, 220, 0.55); } 70%, 100% { box-shadow: 0 0 0 1.1rem rgba(111, 177, 220, 0); } }
+.video-portada:hover .vp-circulo, .video-portada:focus-visible .vp-circulo { transform: scale(1.08); background: #fff; }
+.video-portada:focus-visible { outline: 3px solid var(--cielo); outline-offset: -3px; }
+
+/* Con JS y movimiento: la sección se queda fija y el vídeo crece al deslizar */
+.anima .video-pista { height: 220vh; }
+.anima .video-fijo { position: sticky; top: 0; height: 100vh; }
+.anima .video-marco {
+  transform: scale(calc(0.45 + 0.55 * var(--p, 1))) translateY(calc((1 - var(--p, 1)) * 3rem));
+  opacity: calc(var(--p, 1) * 1.6 - 0.2);
+  will-change: transform, opacity;
+}
+.anima .video-cabeza { opacity: calc(var(--p, 1) * 2 - 0.4); }
+@media (max-width: 40rem) {
+  .video-fijo { gap: 1.1rem; }
+  .vp-texto { display: none; }
+}

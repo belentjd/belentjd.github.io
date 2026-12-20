@@ -333,6 +333,46 @@
   }
 
   /* =========================================================
+     3b. Vídeo CV: crece al deslizar y tiene portada propia
+     ========================================================= */
+  const secVideo = document.getElementById('video');
+  const pista = secVideo && secVideo.querySelector('.video-pista');
+  const video = document.getElementById('videocv');
+  const portadaVideo = document.getElementById('video-portada');
+  if (pista && !reducido) {
+    let pendiente = false;
+    const actualiza = () => {
+      pendiente = false;
+      const r = pista.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const prog = Math.min(Math.max((vh - r.top) / (vh * 1.4), 0), 1);
+      const suave = 1 - Math.pow(1 - prog, 3);
+      secVideo.style.setProperty('--p', suave.toFixed(4));
+      secVideo.classList.toggle('noche', prog > 0.3);
+    };
+    const pide = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(actualiza); } };
+    window.addEventListener('scroll', pide, { passive: true });
+    window.addEventListener('resize', pide);
+    actualiza();
+  }
+  if (video && portadaVideo) {
+    portadaVideo.hidden = false;
+    video.controls = false;
+    portadaVideo.addEventListener('click', () => {
+      portadaVideo.classList.add('fuera');
+      video.controls = true;
+      const intento = video.play();
+      if (intento && intento.catch) intento.catch(() => {});
+      video.focus({ preventScroll: true });
+    });
+    video.addEventListener('ended', () => {
+      portadaVideo.classList.remove('fuera');
+      video.controls = false;
+      video.currentTime = 0;
+    });
+  }
+
+  /* =========================================================
      4. Grafo de conocimiento de la portada
      ========================================================= */
   const canvas = document.getElementById('grafo-canvas');

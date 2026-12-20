@@ -190,14 +190,26 @@
   </section>
 
   <section class="seccion video" id="video" aria-labelledby="t-video">
-    <div class="envoltorio">
-      <p class="entrada"><span class="prompt">In [6]:</span> <span class="instr">belen.introduction()</span></p>
-      <h2 id="t-video">Video CV</h2>
-      <p>I introduce myself in under two minutes. The video is in Spanish.</p>
-      <video controls playsinline preload="metadata" poster="../assets/video/poster.jpg" width="1280" height="720">
-        <source src="../assets/video/videocv.mp4" type="video/mp4">
-        Your browser can’t play this video. <a href="../assets/video/videocv.mp4">Download it here</a>.
-      </video>
+    <div class="video-pista">
+      <div class="video-fijo">
+        <div class="envoltorio video-cabeza">
+          <p class="entrada"><span class="prompt">In [6]:</span> <span class="instr">belen.introduction()</span></p>
+          <h2 id="t-video">Video CV</h2>
+          <p>I introduce myself in under two minutes. The video is in Spanish.</p>
+        </div>
+        <div class="video-marco">
+          <video id="videocv" controls playsinline preload="metadata" poster="../assets/video/poster.jpg" width="1280" height="720">
+            <source src="../assets/video/videocv.mp4" type="video/mp4">
+            Your browser can’t play this video. <a href="../assets/video/videocv.mp4">Download it here</a>.
+          </video>
+          <button type="button" class="video-portada" id="video-portada" hidden>
+            <span class="vp-celda"><span class="vp-p">In [6]:</span> belen.presentacion()</span>
+            <span class="vp-titulo">Hi, I’m Belén.</span>
+            <span class="vp-texto">My story in 1 minute 45 seconds: from Gijón to Madrid, from data to people. In Spanish.</span>
+            <span class="vp-play"><span class="vp-circulo" aria-hidden="true"></span>Watch my video CV <span class="vp-dur">1:45</span></span>
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
