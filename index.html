@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belén Tejido Palacios · Datos e IA sobre personas</title>
+<meta name="description" content="Belén Tejido Palacios, estudiante de Ingeniería y Sistemas de Datos en la ETSIT-UPM. Perfiles de usuario, reglas y modelos de IA, llevados a la nube con AWS.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="alternate" hreflang="en" href="en/">
+<link rel="preload" href="assets/fonts/FiraSans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f4e79'/><text x='16' y='22' font-family='monospace' font-size='15' fill='white' text-anchor='middle'>bt</text></svg>">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="envoltorio">
+    <a class="marca" href="#">Belén Tejido Palacios</a>
+    <nav class="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#trayectoria">Trayectoria</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#github">GitHub</a></li>
+        <li><a href="#video">Vídeo CV</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <div class="idioma" aria-label="Idioma">
+        <span aria-current="true">ES</span>
+        <a href="en/" hreflang="en" lang="en">EN</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <section class="portada">
+    <div class="envoltorio rejilla">
+      <div>
+        <div class="celda" aria-hidden="true">
+          <div class="barra"><i></i><i></i><i></i>belen_tejido.ipynb</div>
+          <pre id="tecleo"><span class="p">In [1]:</span> <span class="v">belen</span> = pd.read_csv(<span class="s">"belen_tejido.csv"</span>)</pre>
+        </div>
+        <div class="salida-bloque">
+          <p class="entrada salida"><span class="prompt">Out[1]:</span></p>
+          <h1><span class="saludo">Hola, soy Belén.</span> Trabajo con datos sobre personas para que acaben sirviendo a esas personas.</h1>
+          <p class="intro">Estudio Ingeniería y Sistemas de Datos en la ETSIT-UPM e investigo en el GSI. Construyo perfiles, reglas y modelos, y aprendo a llevarlos a la nube con AWS. Busco empleo y proyectos en los que colaborar.</p>
+          <div class="acciones">
+            <a class="boton principal" href="mailto:belentejido7@gmail.com">Escríbeme</a>
+            <a class="boton secundario" href="assets/cv/CV-Belen-Tejido-Palacios.pdf" download>Descargar CV (PDF)</a>
+          </div>
+        </div>
+      </div>
+      <figure class="retrato">
+        <img src="assets/img/foto.jpg" alt="Retrato de Belén Tejido Palacios" width="200" height="200">
+        <figcaption>Madrid, 2026</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="seccion sobre" id="sobre-mi" aria-labelledby="t-sobre">
+    <div class="envoltorio">
+      <p class="entrada"><span class="prompt">In [2]:</span> <span class="instr">belen["sobre_mi"]</span></p>
+      <h2 id="t-sobre">Sobre mí</h2>
+      <div class="dos-columnas">
+        <p class="destacado">Crecí en Gijón y vine a Madrid a estudiar datos. Me gusta que un sistema no solo funcione, sino que ayude a alguien concreto: una familia que sigue la piel de su hijo o un visitante que recibe una historia hecha para él.</p>
+        <div>
+          <p>Estoy en 3.º del Grado en Ingeniería y Sistemas de Datos. Desde octubre de 2026 tengo una beca en el Grupo de Sistemas Inteligentes (GSI) de la UPM, donde me encargo del perfilado de usuarios en el proyecto europeo NARRATIA. Ese trabajo es también mi TFG.</p>
+          <p>A la vez, en el programa Mujeres e IA de Saturno Labs, desarrollo RADIANT, una herramienta de apoyo para la dermatitis atópica. Allí aprendo a desplegar lo que construyo en AWS.</p>
+          <p>Además, he dado clases de Matemáticas e Inglés. De ahí me viene la costumbre de explicar las cosas con calma y comprobar que se han entendido.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion trayectoria" id="trayectoria" aria-labelledby="t-tray">
+    <div class="envoltorio">
+      <p class="entrada"><span class="prompt">In [3]:</span> <span class="instr">belen["trayectoria"].plot()</span></p>
+      <h2 id="t-tray">Trayectoria</h2>
+      <p class="explica">Mi CV en el tiempo. Cada barra mide lo que duró esa etapa. Pulsa una para ver qué hice, o elige una tecnología para ver dónde la he usado.</p>
+
+      <div class="filtros" role="group" aria-label="Filtrar por tecnología">
+        <span class="titulo-filtros">Tecnología:</span>
+      </div>
+
+      <div class="grafico" id="grafico" data-hoy-texto="Hoy" data-actualidad="actualidad"></div>
+
+      <div class="detalle" id="detalle" aria-live="polite"></div>
+
+      <ol class="lista-hitos" id="hitos">
+        <li data-id="grado" data-carril="Estudios" data-inicio="2024-09" data-tec="Python,SQL,PostgreSQL,MongoDB,Pandas,Matplotlib,Docker,Git" data-org="ETSIT · Universidad Politécnica de Madrid">
+          <strong>Grado en Ingeniería y Sistemas de Datos</strong>
+          <span class="fechas">2024 – actualidad</span>
+          <span class="desc">Tercer curso. Bases de datos, aprendizaje automático, cloud y tratamiento de datos a escala.</span>
+        </li>
+        <li data-id="clases" data-carril="Docencia" data-inicio="2025-01" data-fin="2026-12" data-tec="" data-org="Clases particulares">
+          <strong>Profesora particular</strong>
+          <span class="fechas">2025 – 2026</span>
+          <span class="desc">Matemáticas e Inglés a alumnos de ESO y Bachillerato, con materiales propios y seguimiento de los objetivos de cada alumno.</span>
+        </li>
+        <li data-id="c1" data-carril="Cursos" data-inicio="2026-04" data-punto data-corto="C1" data-tec="" data-org="Cambridge English">
+          <strong>Cambridge C1 Advanced</strong>
+          <span class="fechas">abril de 2026</span>
+          <span class="desc">Inglés de nivel C1, el que uso a diario en un proyecto europeo.</span>
+        </li>
+        <li data-id="google" data-carril="Cursos" data-inicio="2026-05" data-punto data-corto="Google" data-tec="Google Cloud" data-org="Google Actívate · 10 h">
+          <strong>Cloud Computing</strong>
+          <span class="fechas">mayo de 2026</span>
+          <span class="desc">Fundamentos de computación en la nube.</span>
+        </li>
+        <li data-id="aws" data-carril="Cursos" data-inicio="2026-07" data-punto data-corto="AWS" data-tec="AWS" data-org="Amazon Web Services · 12 h">
+          <strong>AWS Cloud Quest</strong>
+          <span class="fechas">julio de 2026</span>
+          <span class="desc">Prácticas guiadas de servicios de AWS.</span>
+        </li>
+        <li data-id="gsi" data-carril="Investigación" data-inicio="2026-10" data-tec="Python,RDF,SPARQL,Agentes de IA,Docker,Git" data-org="GSI · DIT, ETSIT-UPM · Proyecto europeo NARRATIA (Horizon Europe)">
+          <strong>Becaria de investigación</strong>
+          <span class="fechas">octubre de 2026 – actualidad</span>
+          <span class="desc">NARRATIA divulga el patrimonio cultural con IA generativa y realidad mixta. Trabajo con agentes, RDF y SPARQL, y me encargo del perfilado de usuarios.</span>
+        </li>
+        <li data-id="radiant" data-carril="Proyectos" data-inicio="2026-11" data-tec="Python,scikit-learn,AWS,Git" data-org="Saturno Labs · Programa Mujeres e IA · Reto para Sanofi">
+          <strong>RADIANT</strong>
+          <span class="fechas">noviembre de 2026 – actualidad</span>
+          <span class="desc">Prototipo para familias de niños con dermatitis atópica y sus dermatólogos. Diseño las reglas de evaluación y un modelo de ML entrenado con datos sintéticos, preparado para AWS Lambda.</span>
+        </li>
+      </ol>
+
+      <p class="descarga-cv"><a class="boton secundario" href="assets/cv/CV-Belen-Tejido-Palacios.pdf" download>Descargar CV completo (PDF)</a></p>
+    </div>
+  </section>
+
+  <section class="seccion proyectos" id="proyectos" aria-labelledby="t-proy">
+    <div class="envoltorio">
+      <p class="entrada"><span class="prompt">In [4]:</span> <span class="instr">belen["proyectos"]</span></p>
+      <h2 id="t-proy">Proyectos</h2>
+      <div class="dos-columnas">
+        <article class="proyecto">
+          <h3><img src="assets/img/logo_gsi.png" alt="" width="64" height="64">NARRATIA</h3>
+          <p class="marco">Proyecto europeo Horizon Europe · GSI, ETSIT-UPM · desde octubre de 2026</p>
+          <dl>
+            <dt>El problema</dt>
+            <dd>Contar el patrimonio cultural de forma que cada visitante reciba una historia adaptada a él, con IA generativa y realidad mixta.</dd>
+            <dt>Mi papel</dt>
+            <dd>Me encargo del perfilado: construyo el perfil de cada visitante a partir de lo que hace y dejo registro de dónde sale cada dato, con RDF y SPARQL.</dd>
+            <dt>Lo que aprendo</dt>
+            <dd>Que un perfil útil tiene que poder explicarse: si el sistema cree algo de una persona, debe poder decir por qué.</dd>
+          </dl>
+        </article>
+        <article class="proyecto">
+          <h3><img src="assets/img/saturno_logoNaranja.svg" alt="" width="64" height="64">RADIANT</h3>
+          <p class="marco">Saturno Labs, programa Mujeres e IA · reto para Sanofi · desde noviembre de 2026</p>
+          <dl>
+            <dt>El problema</dt>
+            <dd>Ayudar a las familias de niños con dermatitis atópica, y a sus dermatólogos, a detectar a tiempo cuándo un caso se está agravando.</dd>
+            <dt>Mi papel</dt>
+            <dd>Diseño las reglas que evalúan el cuestionario, basado en estudios publicados, y un modelo de ML entrenado con datos sintéticos, preparado para AWS Lambda.</dd>
+            <dt>Lo que aprendo</dt>
+            <dd>Que los datos sintéticos sirven para probar un sistema, pero no para prometer resultados: eso solo lo dirán los datos reales.</dd>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion github" id="github" aria-labelledby="t-github">
+    <div class="envoltorio">
+      <p class="entrada"><span class="prompt">In [5]:</span> <span class="instr">belen.github()</span></p>
+      <h2 id="t-github">Más en GitHub</h2>
+      <ul class="repos">
+        <li><a href="https://github.com/gsi-upm/semantic_ethical_glass_box/tree/main/examples/worked-example" rel="noopener">Ejemplo práctico de SEGB</a><p>Ejemplo guiado, con ejercicios y consultas SPARQL, para aprender a usar SEGB, el registro semántico del GSI para robots sociales. Contribución al repositorio del grupo.</p><span class="tec-repo">Python · RDF · SPARQL</span></li>
+        <li><a href="https://github.com/belentjd/spain-salary-structure-analysis" rel="noopener">Estructura salarial en España (INE, 1995-2022)</a><p>Siete ediciones de la Encuesta de Estructura Salarial armonizadas y cruzadas con el censo, con mapas por comunidad autónoma.</p><span class="tec-repo">pandas · geopandas · seaborn</span></li>
+        <li><a href="https://github.com/belentjd/bank-marketing-term-deposit" rel="noopener">Predicción de depósitos bancarios</a><p>Del análisis exploratorio a la comparación de modelos para predecir si un cliente contrata un depósito, cuidando la fuga de datos.</p><span class="tec-repo">scikit-learn · SciPy · pandas</span></li>
+        <li><a href="https://github.com/belentjd/covid-data-preprocessing-pandas" rel="noopener">Preprocesado de datos de COVID-19</a><p>Carga, comprobación de consistencia, consultas, pivotado y cruce de los datos por provincia.</p><span class="tec-repo">pandas</span></li>
+      </ul>
+      <p><a href="https://github.com/belentjd" rel="noopener">Ver todo mi GitHub</a></p>
+    </div>
+  </section>
+
+  <section class="seccion video" id="video" aria-labelledby="t-video">
+    <div class="envoltorio">
+      <p class="entrada"><span class="prompt">In [6]:</span> <span class="instr">belen.presentacion()</span></p>
+      <h2 id="t-video">Vídeo CV</h2>
+      <p>Me presento en menos de dos minutos.</p>
+      <video controls playsinline preload="metadata" poster="assets/video/poster.jpg" width="1280" height="720">
+        <source src="assets/video/videocv.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este vídeo. <a href="assets/video/videocv.mp4">Descárgalo aquí</a>.
+      </video>
+    </div>
+  </section>
+
+  <section class="seccion personal" id="fuera" aria-labelledby="t-fuera">
+    <div class="envoltorio">
+      <p class="entrada"><span class="prompt">In [7]:</span> <span class="instr">belen["fuera_del_trabajo"]</span></p>
+      <h2 id="t-fuera">Fuera del trabajo</h2>
+      <table class="serie">
+        <caption>Name: fuera_del_trabajo, dtype: object</caption>
+        <tbody>
+          <tr><th scope="row">scouts</th><td>Fui scout. Ahí aprendí a organizarme en grupo y a hacerme cargo de otros.</td></tr>
+          <tr><th scope="row">ballet</th><td>Ahora hago ballet: disciplina y paciencia, ensayo a ensayo.</td></tr>
+          <tr><th scope="row">voluntariado</th><td>Voluntaria en el Albergue Covadonga de Gijón y en las Jornadas de Bienvenida de la ETSIT-UPM.</td></tr>
+          <tr><th scope="row">viajar</th><td>Me encanta viajar. Este verano me gustaría hacer prácticas fuera de España.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="seccion oscura contacto" id="contacto" aria-labelledby="t-contacto">
+    <div class="envoltorio">
+      <p class="entrada"><span class="prompt">In [8]:</span> <span class="instr">belen.contacto()</span></p>
+      <h2 id="t-contacto">Hablemos</h2>
+      <p>Si buscas a alguien para un puesto de datos o IA, o tienes un proyecto en el que pueda colaborar, escríbeme.</p>
+      <ul>
+        <li><span class="clave">email</span><a href="mailto:belentejido7@gmail.com">belentejido7@gmail.com</a></li>
+        <li><span class="clave">linkedin</span><a href="https://www.linkedin.com/in/bel%C3%A9n-tejido-palacios-5b34083b4/" rel="noopener">Belén Tejido Palacios</a></li>
+        <li><span class="clave">github</span><a href="https://github.com/belentjd" rel="noopener">belentjd</a></li>
+      </ul>
+      <a class="boton" href="assets/cv/CV-Belen-Tejido-Palacios.pdf" download>Descargar CV (PDF)</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="envoltorio">Belén Tejido Palacios, 2026. Hecha con HTML, CSS y JavaScript.</div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
